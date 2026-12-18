@@ -5,15 +5,15 @@
 #include <dt-bindings/zmk/rgb.h>
 
 &lt {
-    tapping-term-ms = <220>;
-    flavor = "balanced";
+    tapping-term-ms = <250>;
+    flavor = "hold-preferred";
     quick-tap-ms = <150>;
 };
 
 &mt {
-    tapping-term-ms = <220>;
-    flavor = "balanced";
-    quick-tap-ms = <150>;
+    tapping-term-ms = <200>;
+    flavor = "tap-preferred";
+    quick-tap-ms = <120>;
 };
 
 /* Spanish QWERTY notes (layout-dependent):
@@ -31,18 +31,18 @@
 
 / {
     macros {
-        To1_macro: To1_macro {
-            compatible = "zmk,behavior-macro";
-            label = "To1_macro";
-            #binding-cells = <0>;
-            bindings = <&rgb_ug RGB_EFF &rgb_ug RGB_COLOR_HSB(128,100,50) &to 1>;
-        };
-
         To0_macro: To0_macro {
             compatible = "zmk,behavior-macro";
             label = "To0_macro";
             #binding-cells = <0>;
-            bindings = <&rgb_ug RGB_EFR &to 0>;
+            bindings = <&rgb_ug RGB_EFR &rgb_ug RGB_COLOR_HSB(0,0,70) &to 0>;
+        };
+
+        To1_macro: To1_macro {
+            compatible = "zmk,behavior-macro";
+            label = "To1_macro";
+            #binding-cells = <0>;
+            bindings = <&rgb_ug RGB_EFF &rgb_ug RGB_COLOR_HSB(200,100,60) &to 1>;
         };
 
         To2_macro: To2_macro {
@@ -52,7 +52,23 @@
             bindings =
                 <&to 2>,
                 <&macro_wait_time 30>,
-                <&rgb_ug RGB_COLOR_HSB(250,100,50)>;
+                <&rgb_ug RGB_COLOR_HSB(25,100,70)>;
+        };
+    };
+
+    combos {
+        /* G + H → Ctrl+Backspace (delete word) */
+        combo_ctrl_bs: combo_ctrl_bs {
+            bindings = <&kp LCTRL &kp BACKSPACE>;
+            key-positions = <29 30>;
+            timeout-ms = <50>;
+        };
+
+        /* X + C → Cmd+Tab (app switcher) */
+        combo_cmd_tab: combo_cmd_tab {
+            bindings = <&kp LGUI &kp TAB>;
+            key-positions = <38 39>;
+            timeout-ms = <50>;
         };
     };
 
@@ -65,8 +81,19 @@
 &kp ESC         &kp Q    &kp W   &kp E         &kp R         &kp T           &kp Y        &kp U          &kp I      &kp O    &kp P        &kp BACKSPACE
 &kp TAB         &mt LCTRL A  &mt LALT S  &mt LGUI D  &mt LSHFT F  &kp G        &kp H       &mt RSHFT J   &mt RGUI K  &mt RALT L  &mt RCTRL SEMI  &kp APOS
  &kp LCTRL       &lt 3 Z  &kp X   &kp C         &kp V         &kp B           &kp N        &kp M          &kp COMMA  &kp DOT  &lt 3 SLASH  &kp RIGHT_ALT
-                                  &kp BACKSPACE  &kp SPACE     &lt 1 ENTER     &lt 2 ENTER  &kp ESCAPE
-                                                &kp LEFT_ALT  &kp LEFT_WIN    &kp DELETE
+                                   &kp BACKSPACE  &kp SPACE     &lt 1 ENTER     &lt 2 ENTER  &kp LSHFT
+                                                 &kp LEFT_ALT  &kp LEFT_WIN    &kp DELETE
+            >;
+        };
+
+        ES {
+            bindings = <
+&kp EXCLAMATION  &kp N2      &kp N3      &kp N4      &kp N5      &kp N6      &kp N7      &kp N8      &kp N9      &kp N0      &kp QUESTION  &kp BACKSLASH
+&kp ESC         &kp Q       &kp W       &kp E       &kp R       &kp T       &kp Y       &kp U       &kp I       &kp O       &kp P       &kp BACKSPACE
+&kp TAB         &mt LCTRL A &mt LALT S  &mt LGUI D  &mt LSHFT F &kp G       &kp H       &mt RSHFT J &mt RGUI K  &mt RALT L  &mt RCTRL SEMI &kp SEMICOLON
+ &kp LCTRL       &lt 3 Z    &kp X       &kp C       &kp V       &kp B       &kp N       &kp M       &kp COMMA   &kp DOT     &lt 3 SLASH   &kp RIGHT_ALT
+                                   &kp BACKSPACE  &kp SPACE     &lt 1 ENTER     &lt 2 ENTER  &kp ESCAPE
+                                                 &kp LEFT_ALT  &kp LEFT_WIN   &kp DELETE
             >;
         };
 
@@ -105,8 +132,7 @@
 
         Scroll {
             bindings = <
-&none        &none         &none         &none         &none      &none         &none       &none      &none         &none         &none         &none
-&none        &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &none      &bt BT_CLR    &bt BT_CLR  &none      &bt BT_SEL 2  &bt BT_SEL 1  &bt BT_SEL 0  &none
+&none        &none         &none         &none         &none      &none         &none         &none      &none         &none         &none         &none
 &none        &mkp LCLK     &mkp MCLK     &mkp RCLK     &none      &none         &none       &mkp LCLK  &mkp MCLK     &mkp RCLK     &none         &none
 &bootloader  &none         &none         &none         &none      &none         &none       &none      &none         &none         &none         &bootloader
                                          &kp BACKSPACE  &kp SPACE  &trans        &trans      &kp ESCAPE
